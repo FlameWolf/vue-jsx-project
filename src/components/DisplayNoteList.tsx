@@ -1,6 +1,7 @@
 import { computed, onMounted, useTemplateRef, watch } from "vue";
 import { VaporFor } from "vue-jsx-vapor";
-import { onBeforeRouteLeave, VaporRouterLink } from "vue-router";
+import { onBeforeRouteLeave } from "vue-router";
+import { RouterLink } from "vue-router/experimental/vapor";
 import { bulkActions } from "@/constants/actions";
 import { colours } from "@/constants/colours";
 import * as appStore from "@/stores/app";
@@ -285,10 +286,10 @@ function DisplayNoteList(props: Props) {
 		<>
 			<div v-if={view.value !== `active`} class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
 				<h2 class="mb-0">{pageTitle.value}</h2>
-				<VaporRouterLink to="/notes" class="btn btn-secondary btn-sm">
+				<RouterLink to="/notes" class="btn btn-secondary btn-sm">
 					<Icon type="chevronLeft"/>
 					<span class="ms-2">Back to Notes</span>
-				</VaporRouterLink>
+				</RouterLink>
 			</div>
 			<Spinner v-if={notesStore.isLoading.value || notesStore.isSearching.value} message={notesStore.isSearching.value ? `Searching...` : `Loading notes...`}/>
 			<EmptyState v-else-if={!(hasNotes.value || notesStore.searchTags.value.size || notesStore.searchColours.value.size)} showActions={view.value === `active`} showCreate={!isSearchMode.value} onImport={handleImport}>
@@ -330,18 +331,18 @@ function DisplayNoteList(props: Props) {
 								<Icon type="boxArrowUpRight"/>
 								<span class="d-none d-sm-inline ms-2">Export All</span>
 							</button>
-							<VaporRouterLink to="/notes/favourite" class="btn btn-outline-secondary btn-sm" title="Favourited" aria-label="Favourited">
+							<RouterLink to="/notes/favourite" class="btn btn-outline-secondary btn-sm" title="Favourited" aria-label="Favourited">
 								<Icon type="star"/>
 								<span class="d-none d-sm-inline ms-2">Favourited</span>
-							</VaporRouterLink>
-							<VaporRouterLink to="/notes/archive" class="btn btn-outline-secondary btn-sm" title="Archived" aria-label="Archived">
+							</RouterLink>
+							<RouterLink to="/notes/archive" class="btn btn-outline-secondary btn-sm" title="Archived" aria-label="Archived">
 								<Icon type="archive"/>
 								<span class="d-none d-sm-inline ms-2">Archived</span>
-							</VaporRouterLink>
-							<VaporRouterLink to="/notes/trash" class="btn btn-outline-secondary btn-sm" title="Trash" aria-label="Trash">
+							</RouterLink>
+							<RouterLink to="/notes/trash" class="btn btn-outline-secondary btn-sm" title="Trash" aria-label="Trash">
 								<Icon type="trash"/>
 								<span class="d-none d-sm-inline ms-2">Trash</span>
-							</VaporRouterLink>
+							</RouterLink>
 						</template>
 						<template v-if={view.value === `trash`}>
 							<button class="btn btn-outline-danger btn-sm" onClick={handleEmptyTrash} title="Empty Trash" aria-label="Empty Trash">
@@ -364,11 +365,11 @@ function DisplayNoteList(props: Props) {
 								<div class="flex-grow-1 border-bottom"></div>
 							</div>
 							<div class="notes-grid">
-								<VaporRouterLink v-if={section.value.showNewCard && !isSelecting.value} to="/notes/new" class="card note-card new-note-card text-decoration-none">
+								<RouterLink v-if={section.value.showNewCard && !isSelecting.value} to="/notes/new" class="card note-card new-note-card text-decoration-none">
 									<div class="card-body d-flex align-items-center justify-content-center">
 										<span class="fs-1 text-muted">+</span>
 									</div>
-								</VaporRouterLink>
+								</RouterLink>
 								<VaporFor in={section.value.notes} getKey={note => note.id}>
 									{note => <NoteCard note={note.value} selectionMode={isSelecting.value} selected={isSelected(note.value.id)} onToggleSelect={toggleSelection}/>}
 								</VaporFor>

@@ -1,6 +1,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
 import { normalizeClass, type FormEvent } from "vue-jsx-vapor";
-import { onBeforeRouteLeave, VaporRouterLink, useRoute, useRouter } from "vue-router";
+import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
+import { RouterLink } from "vue-router/experimental/vapor";
 import { emptyString } from "@/constants/common";
 import { areArraysEqual, areSetsEqual, copyNullableArray } from "@/utils/common";
 import { getSentenceCount, getWordCount, getCharacterCount } from "@/utils/text-analysis";
@@ -423,10 +424,10 @@ function EditNote(props: Props) {
 	return (
 		<>
 			<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-				<VaporRouterLink to={backRoute.value} class="btn btn-secondary btn-sm" aria-label="Back to notes">
+				<RouterLink to={backRoute.value} class="btn btn-secondary btn-sm" aria-label="Back to notes">
 					<Icon type="chevronLeft"/>
 					<span class="ms-2">Back</span>
-				</VaporRouterLink>
+				</RouterLink>
 				<div class="d-flex flex-wrap gap-2 ms-auto">
 					<button class="btn btn-outline-secondary btn-sm" onClick={() => setFontScaling(`+`)} title="Increase font size" aria-label="Increase font size">
 						<Icon type="aPlus"/>

@@ -1,7 +1,7 @@
 import "@/styles.css";
 import { onMounted } from "vue";
 import { normalizeClass } from "vue-jsx-vapor";
-import { VaporRouterLink, VaporRouterView } from "vue-router";
+import { RouterLink, RouterView } from "vue-router/experimental/vapor";
 import { currentColour } from "@/stores/app";
 import { isLoading, hydrateNotes } from "@/stores/notes";
 import { isNavigating } from "@/router";
@@ -25,9 +25,9 @@ export default function App() {
 		<>
 			<nav class="navbar navbar-expand bg-body-tertiary border-bottom px-2">
 				<div class="container gap-2">
-					<VaporRouterLink to="/notes" class="navbar-brand">
+					<RouterLink to="/notes" class="navbar-brand">
 						<img class="logo" src="/logo.svg" alt="QuickPad Logo"/>
-					</VaporRouterLink>
+					</RouterLink>
 					<SearchBar/>
 					<div class="d-flex align-items-center gap-2">
 						<SyncControls/>
@@ -37,13 +37,13 @@ export default function App() {
 			</nav>
 			<main class={normalizeClass(["flex-grow-1 container px-2 py-4", { [`bg-${currentColour.value}`]: !!currentColour.value }])}>
 				<Spinner v-if={isLoading.value} message="Loading notes..."/>
-				<VaporRouterView v-else/>
+				<RouterView v-else/>
 			</main>
 			<footer class="bg-body-tertiary border-top">
 				<div class="d-flex flex-wrap justify-content-center align-items-center gap-3 small text-muted px-2 py-3">
 					<span>QuickPad</span>
-					<VaporRouterLink to="/privacy" class="link-secondary text-decoration-none">Privacy Policy</VaporRouterLink>
-					<VaporRouterLink to="/terms" class="link-secondary text-decoration-none">Terms of Service</VaporRouterLink>
+					<RouterLink to="/privacy" class="link-secondary text-decoration-none">Privacy Policy</RouterLink>
+					<RouterLink to="/terms" class="link-secondary text-decoration-none">Terms of Service</RouterLink>
 					<a target="_blank" href="https://github.com/FlameWolf/quick-pad" class="icon-link link-secondary text-decoration-none">
 						<Icon type="codeSlash"/>
 						<span>Source</span>
